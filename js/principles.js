@@ -191,13 +191,24 @@ info:'<b>资金费率</b> · 左侧蓝点代表多头，右侧金点代表空头
 };
 global.Principles=modules;
 var Engine=(function(){
-var sceneEl,renderer,scene,camera,current,st,clickable=[],theta=0.55,phi=1.18,radius=17,playing=true,t=0,onPickCb=null,onCaption=null,onFrame=null,manualUntil=0;
-function placeCamera(){camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,0,0);}
+var sceneEl,renderer,scene,camera,current,st,clickable=[],theta=0.55,phi=1.18,radius=17,playing=true,t=0,onPickCb=null,onCaption=null,onFrame=null,manualUntil=0,noWebGL=false;
+function placeCamera(){if(!camera)return;camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,0,0);}
+function showWebGLFallback(){
+var d=document.createElement('div');d.className='webgl-fallback';
+d.innerHTML='<div class="wf-card"><h2>3D 动画需要 WebGL</h2>'+
+'<p>当前浏览器无法创建 WebGL 上下文，3D 动画暂时无法显示。你仍可正常使用下方的<b>课程地图、文字讲解和测验</b>。</p>'+
+'<p class="wf-tip">想看动画：在 Chrome 地址栏打开 <code>chrome://settings/system</code>，开启「使用硬件加速模式」，重启浏览器；或换用 Edge / Safari。</p></div>';
+sceneEl.appendChild(d);
+}
 function init(el){
 sceneEl=el;
-renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));sceneEl.appendChild(renderer.domElement);
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}
+catch(e){noWebGL=true;}
+if(noWebGL){showWebGLFallback();}
+else{renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));sceneEl.appendChild(renderer.domElement);}
 scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x050b14,0.028);
 camera=new THREE.PerspectiveCamera(48,1,0.1,120);placeCamera();
+if(noWebGL)return;
 var canvas=renderer.domElement,down=null,moved=false,ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
 canvas.addEventListener('pointerdown',function(e){down={x:e.clientX,y:e.clientY,theta:theta,phi:phi};moved=false;});
 canvas.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;manualUntil=performance.now()+5000;}theta=down.theta-dx*0.006;phi=Math.max(0.25,Math.min(2.7,down.phi-dy*0.006));placeCamera();});

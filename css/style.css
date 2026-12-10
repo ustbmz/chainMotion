@@ -171,3 +171,12 @@ button{font:inherit;cursor:pointer}
 .perps-foot button.done.marked{background:rgba(46,230,197,.16);color:#2ee6c5}
 @media(max-width:1100px){.perps-content{flex-direction:column}#perpsSide{width:230px;flex-basis:230px}.code-wrap{min-height:320px}}
 @media(max-width:780px){.top-meta{display:none}.top-tabs{margin-left:8px}#perpsView{flex-direction:column}#perpsSide{width:100%;flex:none;max-height:170px;border-right:none;border-bottom:1px solid rgba(79,209,255,.16)}#perpsMain{padding:16px}.perps-head h1{font-size:16px}}
+
+/* ===== WebGL 不可用降级提示 ===== */
+.webgl-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;z-index:2}
+.wf-card{max-width:520px;text-align:left;padding:26px 30px;background:rgba(10,28,42,.85);border:1px solid rgba(79,209,255,.35);border-radius:6px;box-shadow:0 0 40px rgba(79,209,255,.08)}
+.wf-card h2{margin:0 0 14px;font-size:17px;font-weight:500;color:#d7f5ff;letter-spacing:1px}
+.wf-card p{margin:0 0 12px;font-size:12px;line-height:1.9;color:#a8cbd9}
+.wf-card p b{color:#4fd1ff;font-weight:500}
+.wf-card .wf-tip{padding:12px 14px;margin-bottom:0;background:rgba(24,72,98,.4);border-left:2px solid #4fd1ff;border-radius:2px;color:#bfe6f5}
+.wf-card code{font-family:monospace;color:#8ff0dc;background:rgba(0,0,0,.3);padding:1px 5px;border-radius:2px}
