@@ -180,3 +180,6 @@ button{font:inherit;cursor:pointer}
 .wf-card p b{color:#4fd1ff;font-weight:500}
 .wf-card .wf-tip{padding:12px 14px;margin-bottom:0;background:rgba(24,72,98,.4);border-left:2px solid #4fd1ff;border-radius:2px;color:#bfe6f5}
 .wf-card code{font-family:monospace;color:#8ff0dc;background:rgba(0,0,0,.3);padding:1px 5px;border-radius:2px}
+/* 无 WebGL 时隐藏 3D 专用控件，仅保留文字讲解与导航 */
+.no-webgl #labelBtn,.no-webgl #playBtn,.no-webgl #resetBtn,.no-webgl #altBtn,.no-webgl #actBtn,.no-webgl #corner,.no-webgl #narration,.no-webgl #labels{display:none!important}
+.no-webgl #stage-head .stage-tools{justify-content:flex-end}

@@ -194,6 +194,7 @@ var Engine=(function(){
 var sceneEl,renderer,scene,camera,current,st,clickable=[],theta=0.55,phi=1.18,radius=17,playing=true,t=0,onPickCb=null,onCaption=null,onFrame=null,manualUntil=0,noWebGL=false;
 function placeCamera(){if(!camera)return;camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,0,0);}
 function showWebGLFallback(){
+document.body.classList.add('no-webgl');
 var d=document.createElement('div');d.className='webgl-fallback';
 d.innerHTML='<div class="wf-card"><h2>3D 动画需要 WebGL</h2>'+
 '<p>当前浏览器无法创建 WebGL 上下文，3D 动画暂时无法显示。你仍可正常使用下方的<b>课程地图、文字讲解和测验</b>。</p>'+
