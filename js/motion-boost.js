@@ -52,7 +52,7 @@ if(!st||!st._boost)return null;
 var steps=stepsFor(k),i=Math.floor(st._boost.clock/6)%4;
 var names=[T('导语'),T('机制要点 1'),T('机制要点 2'),T('机制要点 3')];
 return {index:i+1,total:4,title:names[i],text:steps[i],progress:(st._boost.clock%6)/6,
-steps:steps.map(function(s,n){return (n+1)+' '+names[n];}),badge:T('步骤旁白')};
+steps:names.slice(),badge:T('步骤旁白')};
 };
 });
 })(window);
