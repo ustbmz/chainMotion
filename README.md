@@ -4,6 +4,8 @@
 
 在线演示：**https://ustbmz.github.io/chainMotion/**
 
+![image-20261211113840636](https://files.seeusercontent.com/2026/12/11/Cd2k/image-20261211113840636.png)
+
 一个把「抽象原理」变成「看得见的动画」的区块链学习站。四种学习形态放在同一个页面里，顶部标签随时切换：
 
 | 标签 | 内容 |
