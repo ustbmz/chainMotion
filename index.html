@@ -9,18 +9,18 @@
 <body>
 <div id="app">
 <header id="top">
-<div class="brand">CHAIN MOTION<span>区块链原理动画学堂</span></div>
+<div class="brand">CHAIN MOTION<span data-i18n="区块链原理动画学堂">区块链原理动画学堂</span></div>
 <div class="top-tabs">
-<button id="tabTheory" class="on">原理动画</button>
-<button id="tabLecture">原理精讲</button>
-<button id="tabPerps">永续合约实战</button>
-<button id="tabMatch">撮合引擎实战</button>
+<button id="tabTheory" class="on" data-i18n="原理动画">原理动画</button>
+<button id="tabLecture" data-i18n="原理精讲">原理精讲</button>
+<button id="tabPerps" data-i18n="永续合约实战">永续合约实战</button>
+<button id="tabMatch" data-i18n="撮合引擎实战">撮合引擎实战</button>
 </div>
-<div class="top-meta"><span id="chapterLabel">第 1 章 · 密码学基础</span><span id="progressLabel">进度 1 / 33</span></div>
+<div class="top-meta"><span id="chapterLabel">第 1 章 · 密码学基础</span><span id="progressLabel">进度 1 / 33</span><button id="langBtn" class="lang-btn" title="Switch language">中 / EN</button></div>
 </header>
 <div id="body">
 <aside id="side">
-<div class="side-title">课程地图</div>
+<div class="side-title" data-i18n="课程地图">课程地图</div>
 <div id="map"></div>
 </aside>
 <main id="main">
@@ -31,28 +31,28 @@
 <p id="subtitle">字符被吸入哈希函数，输出变成 256 个光点。</p>
 </div>
 <div class="stage-tools">
-<button id="labelBtn">隐藏标注</button>
-<button id="modeBtn">文字讲解</button>
-<button id="playBtn">暂停</button>
-<button id="resetBtn">重置视角</button>
+<button id="labelBtn" data-i18n="隐藏标注">隐藏标注</button>
+<button id="modeBtn" data-i18n="文字讲解">文字讲解</button>
+<button id="playBtn" data-i18n="暂停">暂停</button>
+<button id="resetBtn" data-i18n="重置视角">重置视角</button>
 </div>
-<div id="corner">拖拽旋转 · 滚轮缩放 · 点击发光元素</div>
+<div id="corner" data-i18n="拖拽旋转 · 滚轮缩放 · 点击发光元素">拖拽旋转 · 滚轮缩放 · 点击发光元素</div>
 <div id="narration" class="hidden">
 <div class="nar-head"><span id="narBadge">AUTO CAMERA</span><span id="narStep">01 / 05</span></div>
 <div id="narTitle">01 / 星图苏醒</div>
 <div id="narText"></div>
 <div class="nar-track"><div id="narFill"></div></div>
-<div class="nar-foot"><div id="narDots"></div><button id="narNext">下一步 →</button></div>
+<div class="nar-foot"><div id="narDots"></div><button id="narNext" data-i18n="下一步 →">下一步 →</button></div>
 </div>
 <div id="labels"><svg id="labelLines"></svg><div id="labelBoxes"></div></div>
 <div id="textMode" class="hidden"></div>
 </div>
 <div id="foot">
 <div id="info">点击「改一个字符」，观察哈希输出如何大面积翻转。</div>
-<button id="prevBtn" title="上一节">← 上一节</button>
-<button id="nextBtn" title="下一节">下一节 →</button>
-<button id="bossBtn">章节 Boss</button>
-<button id="quizBtn">本关测验</button>
+<button id="prevBtn" title="上一节" data-i18n-title="上一节">← 上一节</button>
+<button id="nextBtn" title="下一节" data-i18n-title="下一节">下一节 →</button>
+<button id="bossBtn" data-i18n="章节 Boss">章节 Boss</button>
+<button id="quizBtn" data-i18n="本关测验">本关测验</button>
 <button id="altBtn" class="hidden">切换 PoW / PoS</button>
 <button id="actBtn">改一个字符</button>
 </div>
@@ -63,26 +63,26 @@
 <aside id="perpsSide">
 <div class="side-title" id="perpsSideTitle">实战路线 · 从零写一个永续合约</div>
 <div id="perpsSteps"></div>
-<div class="perps-disclaimer">教学模拟 · 不接真实资金 · 无交易入口</div>
+<div class="perps-disclaimer" data-i18n="教学模拟 · 不接真实资金 · 无交易入口">教学模拟 · 不接真实资金 · 无交易入口</div>
 </aside>
 <main id="perpsMain">
 <div class="perps-head">
 <div><div id="perpsPhase" class="perps-phase">阶段一 · 合约骨架</div><h1 id="perpsTitle">项目结构与接口定义</h1><div id="perpsFile" class="perps-file">IPerpetual.sol</div></div>
 <div id="perpsProgress" class="perps-progress">步骤 1 / 12</div>
 </div>
-<div class="perps-goal"><b>本步目标</b><span id="perpsGoal"></span></div>
+<div class="perps-goal"><b data-i18n="本步目标">本步目标</b><span id="perpsGoal"></span></div>
 <div class="perps-content">
-<div class="code-wrap"><div class="code-bar"><span id="perpsFileBar">代码</span><span>Solidity</span></div><pre id="perpsCode"></pre></div>
+<div class="code-wrap"><div class="code-bar"><span id="perpsFileBar" data-i18n="代码">代码</span><span>Solidity</span></div><pre id="perpsCode"></pre></div>
 <div class="perps-notes">
-<div class="pn-block"><h3>要点讲解</h3><div id="perpsPoints"></div></div>
+<div class="pn-block"><h3 data-i18n="要点讲解">要点讲解</h3><div id="perpsPoints"></div></div>
 <div class="pn-note" id="perpsNote"></div>
-<div class="pn-check"><b>自检</b><span id="perpsCheck"></span></div>
+<div class="pn-check"><b data-i18n="自检">自检</b><span id="perpsCheck"></span></div>
 </div>
 </div>
 <div class="perps-foot">
-<button id="perpsPrev">← 上一步</button>
-<button id="perpsDone" class="done">标记完成 ✓</button>
-<button id="perpsNext">下一步 →</button>
+<button id="perpsPrev" data-i18n="← 上一步">← 上一步</button>
+<button id="perpsDone" class="done" data-i18n="标记完成 ✓">标记完成 ✓</button>
+<button id="perpsNext" data-i18n="下一步 →">下一步 →</button>
 </div>
 </main>
 </div>
@@ -91,6 +91,9 @@
 <div id="quizBody"></div>
 </div></div>
 <script src="./js/three.min.js"></script>
+<script src="./js/i18n.js"></script>
+<script src="./js/i18n-data.js"></script>
+<script src="./js/i18n-content.js"></script>
 <script src="./js/principles.js"></script>
 <script src="./js/principles-extra.js"></script>
 <script src="./js/scenes-detailed.js"></script>

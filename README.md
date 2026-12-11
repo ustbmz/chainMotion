@@ -40,12 +40,14 @@
 - **学完即测**：每关一道测验，每章一场 Boss 战；动画、精讲、实战均本地保存进度，互不干扰。
 - **无构建、纯静态**：原生 HTML / CSS / JavaScript，Three.js 本地化，无网络请求，双击 `index.html` 即可打开，也可直接部署到任意静态托管。
 - **WebGL 降级保护**：浏览器无法创建 WebGL 上下文时不再白屏，而是显示友好提示并保留课程地图、文字讲解与测验。
+- **中英双语**：右上角「中 / EN」一键切换，界面、33 关讲解/标注/测验、旁白字幕与两个实战教程均支持英文；选择存本地，下次打开自动沿用。
 
 ## 技术栈
 
 - **Three.js r128**（本地 `js/three.min.js`，MIT），负责所有 3D 场景
 - 原生 JavaScript ES5 风格，无框架、无构建工具、无依赖安装
-- `localStorage` 保存进度，三个视图各自隔离：`chain-motion-theory-v1`、`chain-motion-perps-v1`、`chain-motion-match-v1`
+- `localStorage` 保存进度，三个视图各自隔离：`chain-motion-theory-v1`、`chain-motion-perps-v1`、`chain-motion-match-v1`；语言偏好存 `chain-motion-lang`
+- 轻量 i18n：`js/i18n.js`（切换/缓存/静态节点）+ `js/i18n-data.js`（界面词典）+ `js/i18n-content.js`（内容词典），数据源文件零改动，未收录的文案自动回退中文
 
 ## 本地运行
 
@@ -73,6 +75,9 @@ site/
 ├── css/style.css           # 全部样式（科幻暗色主题、标注、测验弹窗、响应式）
 └── js/
     ├── three.min.js        # Three.js r128（本地）
+    ├── i18n.js             # 中英切换核心：状态、localStorage、翻译缓存、静态节点
+    ├── i18n-data.js        # 界面词典（导航/按钮/状态）
+    ├── i18n-content.js     # 内容词典（33关讲解/标注/测验、场景字幕、两个实战）
     ├── principles.js       # 动画引擎：场景加载、运镜、拾取、WebGL 降级
     ├── principles-extra.js # 补齐的 27 关基础场景
     ├── scenes-detailed.js  # 具象化场景：哈希熔炉 / Merkle 树 / EVM 工厂

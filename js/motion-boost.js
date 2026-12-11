@@ -1,6 +1,7 @@
 /* 通用步骤字幕：只提供 4 步进度提示，不再向场景添加任何装饰性元素 */
 (function(global){
 'use strict';
+var T=function(s){return global.I18N?global.I18N.t(s):s;};
 var P=global.Principles,E=global.Explain;
 if(!P)return;
 var stage=document.getElementById('stage'),tick=document.createElement('div');
@@ -10,15 +11,15 @@ var tickB=tick.querySelector('b'),tickS=tick.querySelector('span'),activeKey=nul
 
 function stepsFor(key){
 var ex=E&&E[key];
-if(!ex)return ['正在演示','观察变化','理解原理','完成演示'];
-var out=[ex.lead.length>34?ex.lead.slice(0,34)+'…':ex.lead];
-ex.secs.forEach(function(s){out.push(s[0]+' · '+s[1].slice(0,22));});
+if(!ex)return [T('正在演示'),T('观察变化'),T('理解原理'),T('完成演示')];
+var lead=T(ex.lead),out=[lead.length>34?lead.slice(0,34)+'…':lead];
+ex.secs.forEach(function(s){out.push(T(s[0])+' · '+T(s[1]).slice(0,22));});
 return out;
 }
 function showStep(n){
 if(n===shownStep)return;shownStep=n;
 tickB.textContent=String(n+1).padStart(2,'0')+' / 04';
-tickS.textContent=(activeKey&&stepsFor(activeKey)[n])||'演示进行中';
+tickS.textContent=(activeKey&&stepsFor(activeKey)[n])||T('演示进行中');
 }
 function buildBoost(key){return {clock:0,key:key,camPos:new THREE.Vector3(7.9,6.5,13.7)};}
 function updateBoost(b,dt){b.clock+=dt;showStep(Math.floor(b.clock/6)%4);}
@@ -49,9 +50,9 @@ camera.position.copy(st._boost.camPos);camera.lookAt(0,0,0);
 m.getCaption=function(st){
 if(!st||!st._boost)return null;
 var steps=stepsFor(k),i=Math.floor(st._boost.clock/6)%4;
-var names=['导语','机制要点 1','机制要点 2','机制要点 3'];
+var names=[T('导语'),T('机制要点 1'),T('机制要点 2'),T('机制要点 3')];
 return {index:i+1,total:4,title:names[i],text:steps[i],progress:(st._boost.clock%6)/6,
-steps:steps.map(function(s,n){return (n+1)+' '+names[n];}),badge:'步骤旁白'};
+steps:steps.map(function(s,n){return (n+1)+' '+names[n];}),badge:T('步骤旁白')};
 };
 });
 })(window);

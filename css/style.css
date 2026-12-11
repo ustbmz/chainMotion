@@ -183,3 +183,8 @@ button{font:inherit;cursor:pointer}
 /* 无 WebGL 时隐藏 3D 专用控件，仅保留文字讲解与导航 */
 .no-webgl #labelBtn,.no-webgl #playBtn,.no-webgl #resetBtn,.no-webgl #altBtn,.no-webgl #actBtn,.no-webgl #corner,.no-webgl #narration,.no-webgl #labels{display:none!important}
 .no-webgl #stage-head .stage-tools{justify-content:flex-end}
+
+/* ===== 语言切换按钮 ===== */
+.lang-btn{padding:4px 10px;font-size:10px;letter-spacing:1px;color:#7fa6b8;background:transparent;border:1px solid rgba(79,209,255,.25);border-radius:2px;cursor:pointer;transition:color .18s,border-color .18s}
+.lang-btn:hover{color:#d7f5ff;border-color:#4fd1ff}
+.lang-btn.on{color:#ffb84d;border-color:rgba(255,184,77,.5)}

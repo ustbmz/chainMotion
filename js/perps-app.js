@@ -3,6 +3,7 @@
  */
 (function(){
 'use strict';
+var T=function(s){return window.I18N?window.I18N.t(s):s;};
 var PROJECTS={
   theory:{course:window.TheoryCourse,store:'chain-motion-theory-v1',label:'原理精讲',sub:'33 关原理结构化讲义'},
   perps:{course:window.PerpsCourse,store:'chain-motion-perps-v1',label:'永续合约实战',sub:'从零写一个永续合约'},
@@ -62,23 +63,23 @@ return head+(cm?'<span class="cm">'+cm+'</span>':'');
 function renderSteps(){
 stepsEl.innerHTML='';var lastPhase=null;
 steps().forEach(function(s,i){
-if(s.phase!==lastPhase){lastPhase=s.phase;var g=document.createElement('div');g.className='perps-phase-group';var l=document.createElement('div');l.className='perps-phase-label';l.textContent=s.phase;g.appendChild(l);g.dataset.phase=s.phase;stepsEl.appendChild(g);}
+if(s.phase!==lastPhase){lastPhase=s.phase;var g=document.createElement('div');g.className='perps-phase-group';var l=document.createElement('div');l.className='perps-phase-label';l.textContent=T(s.phase);g.appendChild(l);g.dataset.phase=s.phase;stepsEl.appendChild(g);}
 var group=stepsEl.querySelector('[data-phase="'+s.phase+'"]');
 var d=document.createElement('div');d.className='perps-step'+(i===cur?' on':'')+(done[s.id]?' done':'');
-d.innerHTML='<span class="num">'+(done[s.id]?'✓':(i+1))+'</span><span>'+s.title+'</span>';
+d.innerHTML='<span class="num">'+(done[s.id]?'✓':(i+1))+'</span><span>'+T(s.title)+'</span>';
 d.onclick=function(){cur=i;save();render();};
 group.appendChild(d);
 });
 }
 function render(){
 var s=steps()[cur];
-phaseEl.textContent=s.phase;titleEl.textContent=s.title;fileEl.textContent=s.file;fileBar.textContent=s.file;
-goalEl.textContent=s.goal;codeEl.innerHTML=highlight(s.code);
-pointsEl.innerHTML=s.points.map(function(p){return '<div class="pt-item"><b>'+p[0]+'</b><p>'+p[1]+'</p></div>';}).join('');
-noteEl.innerHTML=s.note;checkEl.innerHTML=s.check;
-progressEl.textContent='步骤 '+(cur+1)+' / '+steps().length;
+phaseEl.textContent=T(s.phase);titleEl.textContent=T(s.title);fileEl.textContent=s.file;fileBar.textContent=s.file;
+goalEl.textContent=T(s.goal);codeEl.innerHTML=highlight(s.code);
+pointsEl.innerHTML=s.points.map(function(p){return '<div class="pt-item"><b>'+T(p[0])+'</b><p>'+T(p[1])+'</p></div>';}).join('');
+noteEl.innerHTML=T(s.note);checkEl.innerHTML=T(s.check);
+progressEl.textContent=T('步骤')+' '+(cur+1)+' / '+steps().length;
 prevBtn.disabled=(cur===0);nextBtn.disabled=(cur===steps().length-1);
-doneBtn.textContent=done[s.id]?'已完成 ✓':'标记完成 ✓';
+doneBtn.textContent=T(done[s.id]?'已完成 ✓':'标记完成 ✓');
 doneBtn.classList.toggle('marked',!!done[s.id]);
 renderSteps();
 }
@@ -95,7 +96,7 @@ active=key;loadProgress();render();
 view.classList.remove('hidden');bodyView.classList.add('hidden');
 tabTheory.classList.remove('on');
 for(var k in tabBtns)tabBtns[k].classList.toggle('on',k===key);
-if(sideTitle)sideTitle.textContent='实战路线 · '+project().sub;
+if(sideTitle)sideTitle.textContent=T('实战路线 · ')+T(project().sub);
 }
 
 tabTheory.onclick=switchTheory;
@@ -106,4 +107,11 @@ doneBtn.onclick=function(){var s=steps()[cur];done[s.id]=!done[s.id];save();rend
 
 loadProgress();render();
 window.PerView={switchProject:switchProject,switchTheory:switchTheory};
+// 语言切换：若当前在实战视图，重渲染步骤与文案
+window.I18N&&window.I18N.onChange(function(){
+  if(!view.classList.contains('hidden')){
+    render();
+    if(sideTitle)sideTitle.textContent=T('实战路线 · ')+T(project().sub);
+  }
+});
 })();
